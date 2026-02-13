@@ -1,0 +1,18 @@
+<h2>Posts List</h2>
+
+<p>Welcome, {{ request.user.username }} 👋</p>
+
+<a href="{% url 'post_create' %}">Create Post</a> |
+<a href="{% url 'logout' %}">Logout</a>
+
+<ul>
+{% for post in posts %}
+    <li>
+        <b>{{ post.title }}</b> - {{ post.content }}
+        <a href="{% url 'post_edit' post.id %}">Edit</a>
+        <a href="{% url 'post_delete' post.id %}">Delete</a>
+    </li>
+{% empty %}
+    <li>No posts yet</li>
+{% endfor %}
+</ul>
